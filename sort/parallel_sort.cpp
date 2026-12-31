@@ -22,19 +22,6 @@ struct BlockInfo {
     }
 };
 
-std::int32_t choose_pivot(const std::int32_t* data, std::size_t size, std::uint64_t& rnd_state) {
-    const std::int32_t a = data[splitmix64(rnd_state) % size];
-    const std::int32_t b = data[splitmix64(rnd_state) % size];
-    const std::int32_t c = data[splitmix64(rnd_state) % size];
-
-    if (a < b) {
-        if (b < c) return b;
-        return a < c ? c : a;
-    }
-    if (a < c) return a;
-    return b < c ? c : b;
-}
-
 void process_block(const std::int32_t* data, std::int32_t pivot, std::size_t size,
     BlockInfo* info) {
     std::size_t less = 0;

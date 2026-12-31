@@ -10,7 +10,7 @@ void sort_seq_impl(std::int32_t* data, std::size_t size, std::uint64_t rng_state
         return;
     }
 
-    const std::int32_t pivot = data[detail::splitmix64(rng_state) % size];
+    const std::int32_t pivot = choose_pivot(data, size, rng_state);
 
     std::size_t l = 0, i = 0, r = size;
 
